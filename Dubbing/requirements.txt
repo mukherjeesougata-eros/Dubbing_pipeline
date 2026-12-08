@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Dubbing pipeline requirements (Raju & Konam, Interspeech 2025 reproduction)
+#
+# IMPORTANT - torch is NOT listed here. These GPUs are Blackwell (sm_120) and
+# need a CUDA 12.8+ build of torch. Install it FIRST, separately, e.g.:
+#
+#   pip install --index-url https://download.pytorch.org/whl/cu128 \
+#       torch torchaudio
+#
+# Then: pip install -r requirements.txt
+# ---------------------------------------------------------------------------
+
+# Stage 1 - source separation
+demucs>=4.0.1
+
+# Stage 2 - ASR (Whisper large-v3 via CTranslate2)
+faster-whisper>=1.1.0
+
+# Stage 3 - speaker diarization
+pyannote.audio>=3.3.0
+
+# Stage 4 - machine translation (IndicTrans2)
+transformers>=4.44.0
+sentencepiece>=0.2.0
+IndicTransToolkit>=1.0.0
+
+# Stage 5 - zero-shot TTS: SPRINGLab/SPRING_F5 (F5-TTS + Vocos), loaded via
+# transformers trust_remote_code. Install its remote-code package:
+#   pip install git+https://github.com/ArigalaAdarsh/SPRING_F5.git
+# (Alternative checkpoint ai4bharat/IndicF5 works too; set F5_CKPT to switch.)
+
+# Audio / media utilities
+soundfile>=0.12.1
+librosa>=0.10.2
+numpy>=1.26,<2.2
+yt-dlp>=2024.8.6
+
+# ffmpeg is used via the system binary (already present at /usr/bin/ffmpeg).
